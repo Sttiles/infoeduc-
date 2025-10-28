@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material - InfoEduc</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background-color: var(--preto-fundo);
+      color: var(--texto-branco);
+      font-family: var(--fonte-texto);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 var(--espaco-xl);
+    }
+
+    .material-header {
+      padding: var(--espaco-xl) 0;
+      margin-bottom: var(--espaco-xl);
+    }
+
+    .material-title {
+      font-size: var(--fonte-2xl);
+      color: var(--texto-branco);
+      margin-top: var(--espaco-md);
+    }
+
+    .upload-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--espaco-lg);
+      margin: var(--espaco-xl) 0;
+    }
+
+    .upload-option {
+      background: var(--preto-card);
+      padding: var(--espaco-xl);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transicao-normal);
+    }
+
+    .upload-option:hover {
+      border-color: var(--roxo-primario);
+    }
+
+    .upload-option.selected {
+      border-color: var(--roxo-primario);
+      background: rgba(123, 31, 162, 0.08);
+    }
+
+    .upload-icon {
+      font-size: var(--fonte-3xl);
+      color: var(--roxo-claro);
+      margin-bottom: var(--espaco-md);
+    }
+
+    .upload-option h3 {
+      color: var(--texto-branco);
+      margin-bottom: var(--espaco-sm);
+    }
+
+    .upload-option p {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .file-upload-section {
+      background: var(--preto-card);
+      padding: var(--espaco-xl);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+      margin-bottom: var(--espaco-xl);
+      display: none;
+    }
+
+    .url-upload-section {
+      background: var(--preto-card);
+      padding: var(--espaco-xl);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+      margin-bottom: var(--espaco-xl);
+      display: none;
+    }
+
+    .upload-area {
+      border: 2px dashed var(--preto-borda);
+      border-radius: var(--radius);
+      padding: var(--espaco-2xl);
+      text-align: center;
+      margin-bottom: var(--espaco-lg);
+      transition: all var(--transicao-normal);
+      cursor: pointer;
+    }
+
+    .upload-area:hover {
+      border-color: var(--roxo-primario);
+    }
+
+    .upload-area i {
+      font-size: var(--fonte-3xl);
+      color: var(--roxo-claro);
+      margin-bottom: var(--espaco-md);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .file-preview {
+      margin-top: var(--espaco-lg);
+      display: none;
+    }
+
+    .url-form {
+      margin-top: var(--espaco-lg);
+    }
+
+    .form-group {
+      margin-bottom: var(--espaco-lg);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: var(--espaco-sm);
+      color: var(--roxo-claro);
+      font-size: var(--fonte-sm);
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: var(--espaco-md);
+      background: var(--preto-fundo);
+      border: 1px solid var(--preto-borda);
+      border-radius: var(--radius);
+      color: var(--texto-branco);
+      font-size: var(--fonte-base);
+      transition: all var(--transicao-normal);
+      font-family: var(--fonte-texto);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--roxo-primario);
+    }
+
+    .form-control::placeholder {
+      color: var(--texto-cinza);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .tags-container {
+      margin: var(--espaco-md) 0;
+    }
+
+    .tag-input {
+      width: 100%;
+      padding: var(--espaco-sm);
+      background: var(--preto-fundo);
+      border: 1px solid var(--preto-borda);
+      border-radius: var(--radius);
+      color: var(--texto-branco);
+      margin-bottom: var(--espaco-xs);
+      font-family: var(--fonte-texto);
+      font-size: var(--fonte-sm);
+    }
+
+    .tag-input::placeholder {
+      color: var(--texto-cinza);
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espaco-xs);
+      margin-top: var(--espaco-xs);
+    }
+
+    .tag {
+      background: var(--roxo-primario);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: var(--fonte-xs);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-remove {
+      cursor: pointer;
+      font-size: var(--fonte-xs);
+      transition: color var(--transicao-rapida);
+    }
+
+    .tag-remove:hover {
+      color: var(--erro);
+    }
+
+    .content-section {
+      margin: var(--espaco-xl) 0;
+      background: var(--preto-card);
+      padding: var(--espaco-xl);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+    }
+
+    h2 {
+      color: var(--roxo-claro);
+      margin-top: 0;
+      margin-bottom: var(--espaco-lg);
+    }
+
+    .file-card {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-lg);
+      padding: var(--espaco-lg);
+      background: var(--preto-fundo);
+      border-radius: var(--radius);
+      margin: var(--espaco-md) 0;
+      border: 1px solid var(--preto-borda);
+      transition: all var(--transicao-normal);
+    }
+
+    .file-card:hover {
+      border-color: var(--roxo-primario);
+    }
+
+    .file-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--roxo-primario);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fonte-lg);
+      flex-shrink: 0;
+    }
+
+    .file-info {
+      flex: 1;
+    }
+
+    .file-info h3 {
+      margin: 0 0 var(--espaco-xs) 0;
+      color: var(--texto-branco);
+      font-size: var(--fonte-base);
+    }
+
+    .file-info p {
+      margin: 0 0 var(--espaco-xs) 0;
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .material-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espaco-xs);
+      margin: var(--espaco-xs) 0;
+    }
+
+    .material-tag {
+      background: rgba(123, 31, 162, 0.1);
+      color: var(--roxo-claro);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: var(--fonte-xs);
+    }
+
+    .file-actions {
+      display: flex;
+      gap: var(--espaco-sm);
+    }
+
+    .file-actions .btn {
+      padding: var(--espaco-sm) var(--espaco-md);
+      font-size: var(--fonte-sm);
+    }
+
+    .rating-section {
+      margin: var(--espaco-lg) 0;
+      padding: var(--espaco-lg);
+      background: var(--preto-fundo);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+    }
+
+    .rating-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-lg);
+      margin-bottom: var(--espaco-md);
+    }
+
+    .rating-average {
+      font-size: var(--fonte-2xl);
+      font-weight: bold;
+      color: var(--roxo-primario);
+      text-align: center;
+    }
+
+    .rating-breakdown {
+      flex: 1;
+    }
+
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-sm);
+      margin-bottom: var(--espaco-xs);
+    }
+
+    .bar-label {
+      width: 20px;
+      text-align: center;
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .bar-container {
+      flex: 1;
+      background: var(--preto-borda);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--roxo-primario);
+      border-radius: 10px;
+      transition: width var(--transicao-normal);
+    }
+
+    .bar-count {
+      width: 30px;
+      text-align: right;
+      color: var(--texto-cinza);
+      font-size: var(--fonte-xs);
+    }
+
+    .comments-section {
+      margin-top: var(--espaco-xl);
+    }
+
+    .comment-item {
+      background: var(--preto-fundo);
+      padding: var(--espaco-md);
+      border-radius: var(--radius);
+      margin-bottom: var(--espaco-sm);
+      border: 1px solid var(--preto-borda);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: var(--espaco-xs);
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: var(--roxo-claro);
+      font-size: var(--fonte-sm);
+    }
+
+    .comment-date {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-xs);
+    }
+
+    .comment-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-xs);
+      margin: var(--espaco-xs) 0;
+    }
+
+    .comment-text {
+      color: var(--texto-branco);
+      line-height: 1.5;
+      margin-top: var(--espaco-xs);
+      font-size: var(--fonte-sm);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--espaco-2xl);
+      color: var(--texto-cinza);
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      margin-bottom: var(--espaco-md);
+      color: var(--roxo-claro);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 var(--espaco-lg);
+      }
+
+      .upload-options {
+        grid-template-columns: 1fr;
+        gap: var(--espaco-md);
+      }
+
+      .file-card {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--espaco-md);
+      }
+
+      .file-actions {
+        justify-content: center;
+      }
+
+      .rating-stats {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .rating-breakdown {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 var(--espaco-md);
+      }
+
+      .material-header {
+        padding: var(--espaco-lg) 0;
+      }
+
+      .content-section, .file-upload-section, .url-upload-section {
+        padding: var(--espaco-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="accessibility-header">
+    <div class="accessibility-controls">
+      <div class="theme-controls">
+        <button class="theme-btn active" data-theme="noturno">
+          <i class="fas fa-moon"></i> Escuro
+        </button>
+        <button class="theme-btn" data-theme="claro">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+      </div>
+      
+      <div class="font-controls">
+        <button class="font-btn" data-size="pequena">A-</button>
+        <button class="font-btn active" data-size="normal">A</button>
+        <button class="font-btn" data-size="grande">A+</button>
+        <button class="font-btn" data-size="muito-grande">A++</button>
+      </div>
+      
+      <label class="high-contrast-toggle">
+        <input type="checkbox">
+        <span>Alto Contraste</span>
+      </label>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="material-header">
+      <button class="btn btn-secondary" onclick="window.location.href='inicio.html'">
+        <i class="fas fa-arrow-left"></i> Voltar para Início
+      </button>
+      <h1 class="material-title" id="materialTitle">Gerenciar Materiais</h1>
+    </div>
+    
+    <!-- Seção de escolha do tipo de material -->
+    <div class="upload-options">
+      <div class="upload-option" id="fileOption" onclick="selectUploadType('file')">
+        <div class="upload-icon">
+          <i class="fas fa-file-upload"></i>
+        </div>
+        <h3>Enviar Arquivo</h3>
+        <p>Faça upload de PDF, DOC, PPT e outros formatos</p>
+      </div>
+      
+      <div class="upload-option" id="urlOption" onclick="selectUploadType('url')">
+        <div class="upload-icon">
+          <i class="fas fa-link"></i>
+        </div>
+        <h3>Adicionar Link</h3>
+        <p>Compartilhe links externos e recursos online</p>
+      </div>
+    </div>
+    
+    <!-- Seção de upload de arquivos -->
+    <div class="file-upload-section" id="fileUploadSection">
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <h3>Arraste arquivos aqui ou clique para selecionar</h3>
+        <p>Formatos suportados: PDF, DOC, DOCX, TXT, PPT, PPTX, XLS, XLSX</p>
+        <p style="color: var(--texto-cinza); font-size: var(--fonte-sm); margin-top: var(--espaco-sm);">
+          Tamanho máximo: 50MB por arquivo
+        </p>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx" onchange="handleFileUpload(event)" multiple>
+      
+      <div class="file-preview" id="filePreview">
+        <h4>Configurar Material</h4>
+        <div id="fileConfigurations"></div>
+      </div>
+    </div>
+    
+    <!-- Seção de adição de links -->
+    <div class="url-upload-section" id="urlUploadSection">
+      <div class="url-form">
+        <div class="form-group">
+          <label for="urlName">
+            <i class="fas fa-heading"></i> Nome do Material *
+          </label>
+          <input type="text" class="form-control" id="urlName" placeholder="Dê um nome descritivo para este link">
+        </div>
+        
+        <div class="form-group">
+          <label for="urlLink">
+            <i class="fas fa-link"></i> URL do Link *
+          </label>
+          <input type="url" class="form-control" id="urlLink" placeholder="https://exemplo.com/material">
+        </div>
+        
+        <div class="form-group">
+          <label for="urlDescription">
+            <i class="fas fa-align-left"></i> Descrição (Opcional)
+          </label>
+          <textarea class="form-control" id="urlDescription" placeholder="Descreva o conteúdo deste link..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="urlObservation">
+            <i class="fas fa-sticky-note"></i> Observação (Opcional)
+          </label>
+          <textarea class="form-control" id="urlObservation" placeholder="Adicione observações sobre este link..."></textarea>
+        </div>
+        
+        <div class="tags-container">
+          <label>
+            <i class="fas fa-tags"></i> Tags (Opcional)
+          </label>
+          <input type="text" class="tag-input" id="urlTagInput" placeholder="Adicionar tags (separadas por vírgula)">
+          <div class="tags-list" id="urlTagsList"></div>
+          <small style="color: var(--texto-cinza); font-size: var(--fonte-xs);">
+            Dica: Use tags relevantes para facilitar a busca
+          </small>
+        </div>
+        
+        <button class="btn btn-primary" onclick="addUrlMaterial()" style="width: 100%; margin-top: var(--espaco-lg);">
+          <i class="fas fa-plus"></i> Adicionar Link
+        </button>
+      </div>
+    </div>
+    
+    <!-- Seção para exibir materiais enviados -->
+    <div class="content-section" id="uploadedMaterials">
+      <h2><i class="fas fa-folder-open"></i> Meus Materiais Compartilhados</h2>
+      <div id="materialsList"></div>
+    </div>
+
+    <!-- Seção de Visualização de Material -->
+    <div class="content-section" id="materialView" style="display: none;">
+      <div id="materialContent"></div>
+    </div>
+  </div>
+
+  <script src="accessibility.js"></script>
+  <script>
+    let selectedFiles = [];
+    let currentMaterial = null;
+    let currentUploadType = null;
+    
+    function selectUploadType(type) {
+      currentUploadType = type;
+      
+      // Resetar seleção visual
+      document.getElementById('fileOption').classList.remove('selected');
+      document.getElementById('urlOption').classList.remove('selected');
+      
+      // Esconder ambas as seções
+      document.getElementById('fileUploadSection').style.display = 'none';
+      document.getElementById('urlUploadSection').style.display = 'none';
+      
+      // Mostrar a seção selecionada
+      if (type === 'file') {
+        document.getElementById('fileOption').classList.add('selected');
+        document.getElementById('fileUploadSection').style.display = 'block';
+      } else {
+        document.getElementById('urlOption').classList.add('selected');
+        document.getElementById('urlUploadSection').style.display = 'block';
+      }
+    }
+    
+    function getFileIcon(type) {
+      const icons = {
+        'pdf': '📄',
+        'doc': '📝',
+        'docx': '📝',
+        'txt': '📑',
+        'ppt': '📊',
+        'pptx': '📊',
+        'xls': '📈',
+        'xlsx': '📈',
+        'url': '🌐'
+      };
+      
+      const extension = type.toLowerCase();
+      return icons[extension] || '📁';
+    }
+    
+    function getFileType(extension) {
+      const types = {
+        'pdf': 'PDF',
+        'doc': 'Word',
+        'docx': 'Word',
+        'txt': 'Texto',
+        'ppt': 'PowerPoint',
+        'pptx': 'PowerPoint',
+        'xls': 'Excel',
+        'xlsx': 'Excel',
+        'url': 'Link Externo'
+      };
+      
+      return types[extension.toLowerCase()] || extension.toUpperCase();
+    }
+    
+    function handleFileUpload(event) {
+      const files = Array.from(event.target.files);
+      const validTypes = [
+        'application/pdf', 
+        'application/msword', 
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 
+        'text/plain',
+        'application/vnd.ms-powerpoint',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      ];
+      
+      const validFiles = files.filter(file => {
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+        return validTypes.includes(file.type) || 
+               ['pdf', 'doc', 'docx', 'txt', 'ppt', 'pptx', 'xls', 'xlsx'].includes(fileExtension);
+      });
+      
+      if (validFiles.length === 0) {
+        alert("Por favor, selecione arquivos válidos (PDF, DOC, DOCX, TXT, PPT, PPTX, XLS, XLSX).");
+        return;
+      }
+      
+      selectedFiles = validFiles;
+      
+      const preview = document.getElementById("filePreview");
+      const fileConfigurations = document.getElementById("fileConfigurations");
+      fileConfigurations.innerHTML = '';
+      
+      validFiles.forEach((file, index) => {
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+        const defaultDescription = `Material educacional sobre ${file.name.split('.')[0]}`;
+        
+        const configItem = document.createElement('div');
+        configItem.className = 'form-group';
+        configItem.style.padding = 'var(--espaco-md)';
+        configItem.style.background = 'var(--preto-fundo)';
+        configItem.style.borderRadius = 'var(--radius)';
+        configItem.style.marginBottom = 'var(--espaco-md)';
+        
+        configItem.innerHTML = `
+          <div style="margin-bottom: var(--espaco-md); padding-bottom: var(--espaco-sm); border-bottom: 1px solid var(--preto-borda);">
+            <strong style="color: var(--roxo-claro);">Arquivo:</strong> ${file.name}<br>
+            <strong style="color: var(--texto-cinza); font-size: var(--fonte-sm);">
+              ${(file.size / (1024*1024)).toFixed(2)} MB • ${getFileType(fileExtension)}
+            </strong>
+          </div>
+          
+          <div class="form-group">
+            <label>Nome do Material *</label>
+            <input type="text" class="form-control" id="fileName-${index}" 
+                   value="${file.name.split('.')[0]}" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Descrição (Opcional)</label>
+            <textarea class="form-control" id="fileDescription-${index}">${defaultDescription}</textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Observação (Opcional)</label>
+            <textarea class="form-control" id="fileObservation-${index}" 
+                      placeholder="Adicione observações sobre este material..."></textarea>
+          </div>
+          
+          <div class="tags-container">
+            <label>Tags (Opcional)</label>
+            <input type="text" class="tag-input" id="tagInput-${index}" 
+                   placeholder="Adicionar tags (separadas por vírgula)">
+            <div class="tags-list" id="tagsList-${index}"></div>
+          </div>
+        `;
+        
+        fileConfigurations.appendChild(configItem);
+        
+        const tagInput = document.getElementById(`tagInput-${index}`);
+        tagInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            addTag(this.value, index, 'file');
+            this.value = '';
+          }
+        });
+        
+        tagInput.addEventListener('blur', function() {
+          if (this.value.trim()) {
+            addTag(this.value, index, 'file');
+            this.value = '';
+          }
+        });
+      });
+      
+      const uploadButton = document.createElement('button');
+      uploadButton.className = 'btn btn-primary';
+      uploadButton.innerHTML = '<i class="fas fa-upload"></i> Enviar Arquivos';
+      uploadButton.onclick = uploadFiles;
+      uploadButton.style.width = '100%';
+      uploadButton.style.marginTop = 'var(--espaco-md)';
+      
+      fileConfigurations.appendChild(uploadButton);
+      
+      preview.style.display = "block";
+    }
+    
+    function addTag(tagText, index, type) {
+      const tagsListId = type === 'file' ? `tagsList-${index}` : 'urlTagsList';
+      const tagsList = document.getElementById(tagsListId);
+      
+      const tags = tagText.split(',').map(tag => tag.trim()).filter(tag => tag);
+      
+      tags.forEach(tag => {
+        if (tag) {
+          const tagElement = document.createElement('div');
+          tagElement.className = 'tag';
+          tagElement.innerHTML = `
+            ${tag}
+            <span class="tag-remove" onclick="this.parentElement.remove()">×</span>
+          `;
+          tagsList.appendChild(tagElement);
+        }
+      });
+    }
+    
+    function getTagsForFile(fileIndex) {
+      const tagsList = document.getElementById(`tagsList-${fileIndex}`);
+      const tags = [];
+      tagsList.querySelectorAll('.tag').forEach(tagElement => {
+        tags.push(tagElement.textContent.replace('×', '').trim());
+      });
+      return tags;
+    }
+    
+    function getUrlTags() {
+      const tagsList = document.getElementById('urlTagsList');
+      const tags = [];
+      tagsList.querySelectorAll('.tag').forEach(tagElement => {
+        tags.push(tagElement.textContent.replace('×', '').trim());
+      });
+      return tags;
+    }
+    
+    function uploadFiles() {
+      if (selectedFiles.length === 0) {
+        alert("Nenhum arquivo selecionado!");
+        return;
+      }
+
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para enviar materiais.');
+        return;
+      }
+      
+      let hasError = false;
+      selectedFiles.forEach((file, index) => {
+        const customName = document.getElementById(`fileName-${index}`).value.trim();
+        
+        if (!customName) {
+          alert(`Por favor, insira um nome para o arquivo: ${file.name}`);
+          hasError = true;
+        }
+      });
+      
+      if (hasError) return;
+      
+      selectedFiles.forEach((file, index) => {
+        const customName = document.getElementById(`fileName-${index}`).value.trim();
+        const description = document.getElementById(`fileDescription-${index}`).value.trim() || 
+                           `Material educacional sobre ${customName}`;
+        const observation = document.getElementById(`fileObservation-${index}`).value.trim();
+        const tags = getTagsForFile(index);
+        
+        addUploadedMaterial(customName, file.name, file.size, file.name.split('.').pop().toLowerCase(), 
+                           description, 'file', '', observation, tags);
+        addToAllMaterials(customName, file.name, file.name.split('.').pop().toLowerCase(), file.size, 
+                         description, 'file', '', observation, tags);
+      });
+      
+      document.getElementById("fileInput").value = "";
+      document.getElementById("filePreview").style.display = "none";
+      selectedFiles = [];
+      alert('Arquivos enviados com sucesso!');
+      loadUploadedMaterials();
+    }
+    
+    function addUrlMaterial() {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para adicionar materiais.');
+        return;
+      }
+
+      const urlName = document.getElementById('urlName').value.trim();
+      const urlLink = document.getElementById('urlLink').value.trim();
+      const urlDescription = document.getElementById('urlDescription').value.trim() || 
+                            `Link educacional sobre ${urlName}`;
+      const urlObservation = document.getElementById('urlObservation').value.trim();
+      const tags = getUrlTags();
+      
+      if (!urlName) {
+        alert('Por favor, insira um nome para o link.');
+        return;
+      }
+      
+      if (!urlLink) {
+        alert('Por favor, insira a URL do link.');
+        return;
+      }
+      
+      // Validar URL
+      try {
+        new URL(urlLink);
+      } catch (e) {
+        alert('Por favor, insira uma URL válida.');
+        return;
+      }
+      
+      addUploadedMaterial(urlName, '', 0, 'url', urlDescription, 'url', urlLink, urlObservation, tags);
+      addToAllMaterials(urlName, '', 0, 'url', urlDescription, 'url', urlLink, urlObservation, tags);
+      
+      // Limpar formulário
+      document.getElementById('urlName').value = '';
+      document.getElementById('urlLink').value = '';
+      document.getElementById('urlDescription').value = '';
+      document.getElementById('urlObservation').value = '';
+      document.getElementById('urlTagsList').innerHTML = '';
+      
+      alert('Link adicionado com sucesso!');
+      loadUploadedMaterials();
+    }
+    
+    function addUploadedMaterial(customName, originalName, size, extension, description, materialType, url, observation, tags) {
+      const materialsList = document.getElementById("materialsList");
+      const materialElement = document.createElement("div");
+      materialElement.className = "file-card";
+      
+      const isUrlMaterial = materialType === 'url';
+      const fileIcon = isUrlMaterial ? '🌐' : getFileIcon(extension);
+      const fileInfo = isUrlMaterial ? 
+        `🔗 ${url}` : 
+        `<i class="fas fa-file"></i> ${originalName} • ${(size / (1024*1024)).toFixed(2)} MB • ${getFileType(extension)}`;
+      
+      materialElement.innerHTML = `
+        <div class="file-icon">${fileIcon}</div>
+        <div class="file-info">
+          <h3>${customName}</h3>
+          <p>${description}</p>
+          ${observation ? `<p style="color: var(--roxo-claro); font-size: var(--fonte-sm);">${observation}</p>` : ''}
+          ${tags.length > 0 ? `
+            <div class="material-tags">
+              ${tags.map(tag => `<span class="material-tag">#${tag}</span>`).join('')}
+            </div>
+          ` : ''}
+          <p style="color: var(--texto-cinza); font-size: var(--fonte-sm); margin-top: var(--espaco-xs);">
+            ${fileInfo}
+          </p>
+        </div>
+        <div class="file-actions">
+          ${!isUrlMaterial ? `
+            <button class="btn btn-primary" onclick="downloadMaterial('${customName}', '${originalName}')">
+              <i class="fas fa-download"></i> Baixar
+            </button>
+          ` : `
+            <button class="btn btn-primary" onclick="accessUrlMaterial('${url}')">
+              <i class="fas fa-external-link-alt"></i> Acessar
+            </button>
+          `}
+          <button class="btn btn-secondary" onclick="previewMaterial('${customName}')">
+            <i class="fas fa-eye"></i> Visualizar
+          </button>
+          <button class="btn btn-danger" onclick="removeMaterial(this, '${customName}')">
+            <i class="fas fa-trash"></i> Remover
+          </button>
+        </div>
+      `;
+      materialsList.appendChild(materialElement);
+      
+      document.getElementById("uploadedMaterials").style.display = "block";
+    }
+    
+    function addToAllMaterials(customName, originalName, extension, size, description, materialType, url, observation, tags) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const userName = localStorage.getItem('userName') || 'Usuário Desconhecido';
+      const now = new Date();
+      
+      const newMaterial = {
+        id: 'mat-' + now.getTime() + '-' + Math.random().toString(36).substr(2, 9),
+        name: customName,
+        originalName: originalName,
+        description: description,
+        materialType: materialType,
+        url: url,
+        observation: observation,
+        tags: tags,
+        author: userName,
+        size: size,
+        type: materialType === 'url' ? 'Link Externo' : getFileType(extension),
+        uploadDate: now.toISOString(),
+        downloads: 0,
+        views: 0,
+        isNew: true
+      };
+      
+      allMaterials.unshift(newMaterial);
+      localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+    }
+    
+    function downloadMaterial(customName, originalName) {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob(['Conteúdo do arquivo ' + customName], { type: 'application/octet-stream' }));
+      link.download = originalName;
+      link.click();
+      
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const materialIndex = allMaterials.findIndex(m => m.name === customName);
+      
+      if (materialIndex !== -1) {
+        allMaterials[materialIndex].downloads = (allMaterials[materialIndex].downloads || 0) + 1;
+        localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+      }
+    }
+    
+    function accessUrlMaterial(url) {
+      window.open(url, '_blank');
+    }
+    
+    function previewMaterial(customName) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const material = allMaterials.find(m => m.name === customName);
+      
+      if (material) {
+        const recentMaterials = JSON.parse(localStorage.getItem('recentMaterials')) || [];
+        if (!recentMaterials.some(m => m.id === material.id)) {
+          recentMaterials.unshift(material);
+          localStorage.setItem('recentMaterials', JSON.stringify(recentMaterials.slice(0, 3)));
+        }
+
+        material.views = (material.views || 0) + 1;
+        localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+
+        localStorage.setItem('currentMaterial', JSON.stringify(material));
+        window.location.href = 'material.html?view=' + material.id;
+      }
+    }
+    
+    function removeMaterial(button, customName) {
+      if (confirm(`Tem certeza que deseja remover o material ${customName}?`)) {
+        const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+        const updatedMaterials = allMaterials.filter(m => m.name !== customName);
+        localStorage.setItem('allMaterials', JSON.stringify(updatedMaterials));
+        
+        button.closest(".file-card").remove();
+        
+        const materialsList = document.getElementById("materialsList");
+        if (materialsList.children.length === 0) {
+          document.getElementById("uploadedMaterials").style.display = "none";
+        }
+      }
+    }
+    
+    function renderStars(rating, interactive = false) {
+      let starsHtml = '';
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      
+      for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+          starsHtml += '<i class="fas fa-star star"></i>';
+        } else if (i === fullStars + 1 && hasHalfStar) {
+          starsHtml += '<i class="fas fa-star-half-alt star"></i>';
+        } else {
+          starsHtml += '<i class="far fa-star star"></i>';
+        }
+      }
+      
+      return starsHtml;
+    }
+
+    function getMaterialRatings(materialId) {
+      const allRatings = JSON.parse(localStorage.getItem('allRatings')) || {};
+      return allRatings[materialId] || [];
+    }
+
+    function calculateAverageRating(ratings) {
+      if (ratings.length === 0) return 0;
+      const sum = ratings.reduce((total, rating) => total + rating.rating, 0);
+      return sum / ratings.length;
+    }
+
+    function getCommentCount(materialId) {
+      const allComments = JSON.parse(localStorage.getItem('allComments')) || {};
+      const materialComments = allComments[materialId] || [];
+      return materialComments.length;
+    }
+    
+    document.addEventListener("DOMContentLoaded", function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const viewId = urlParams.get('view');
+      
+      if (viewId) {
+        const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+        const material = allMaterials.find(m => m.id === viewId);
+        
+        if (material) {
+          document.getElementById('uploadedMaterials').style.display = 'none';
+          document.getElementById('materialView').style.display = 'block';
+          document.getElementById('materialTitle').textContent = material.name;
+          
+          displayMaterialDetails(material);
+        } else {
+          document.getElementById('materialTitle').textContent = 'Material não encontrado';
+          document.getElementById('uploadedMaterials').innerHTML = '<p style="color: var(--texto-cinza); text-align: center;">O material solicitado não foi encontrado.</p>';
+          document.getElementById("uploadedMaterials").style.display = "block";
+        }
+      } else {
+        const userEmail = localStorage.getItem('userEmail');
+        if (!userEmail) {
+            alert('Você precisa estar logado para acessar a página de materiais.');
+            window.location.href = 'index.html';
+            return;
+        }
+        loadUploadedMaterials();
+        
+        // Configurar tags para URL
+        const urlTagInput = document.getElementById('urlTagInput');
+        urlTagInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ',') {
+            e.preventDefault();
+            addTag(this.value, 0, 'url');
+            this.value = '';
+          }
+        });
+        
+        urlTagInput.addEventListener('blur', function() {
+          if (this.value.trim()) {
+            addTag(this.value, 0, 'url');
+            this.value = '';
+          }
+        });
+      }
+    });
+    
+    function displayMaterialDetails(material) {
+      const materialContent = document.getElementById('materialContent');
+      const uploadDate = new Date(material.uploadDate);
+      const formattedDate = uploadDate.toLocaleDateString('pt-BR');
+      const formattedTime = uploadDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      
+      const isUrlMaterial = material.materialType === 'url';
+      const fileIcon = isUrlMaterial ? '🌐' : getFileIcon(material.type.toLowerCase());
+      
+      // Calcular avaliações
+      const ratings = getMaterialRatings(material.id);
+      const averageRating = calculateAverageRating(ratings);
+      const ratingStars = renderStars(averageRating, false);
+      
+      // Distribuição de avaliações
+      const ratingDistribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0};
+      ratings.forEach(rating => {
+        ratingDistribution[rating.rating]++;
+      });
+      
+      // Carregar comentários
+      const allComments = JSON.parse(localStorage.getItem('allComments')) || {};
+      const materialComments = allComments[material.id] || [];
+      
+      let ratingBreakdownHtml = '';
+      for (let i = 5; i >= 1; i--) {
+        const count = ratingDistribution[i] || 0;
+        const percentage = ratings.length > 0 ? (count / ratings.length) * 100 : 0;
+        
+        ratingBreakdownHtml += `
+          <div class="rating-bar">
+            <span class="bar-label">${i}</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: ${percentage}%"></div>
+            </div>
+            <span class="bar-count">${count}</span>
+          </div>
+        `;
+      }
+      
+      let commentsHtml = '';
+      if (materialComments.length > 0) {
+        materialComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        
+        materialComments.forEach(comment => {
+          const commentRatingStars = comment.rating ? renderStars(comment.rating, false) : '';
+          commentsHtml += `
+            <div class="comment-item">
+              <div class="comment-header">
+                <div>
+                  <div class="comment-author">${comment.author}</div>
+                  <div class="comment-date">${new Date(comment.timestamp).toLocaleString('pt-BR')}</div>
+                </div>
+                ${comment.rating ? `
+                  <div class="comment-rating">
+                    ${commentRatingStars}
+                    <span style="color: var(--texto-cinza); font-size: var(--fonte-sm);">${comment.rating}/5</span>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="comment-text">${comment.text}</div>
+            </div>
+          `;
+        });
+      } else {
+        commentsHtml = `
+          <div class="empty-state">
+            <i class="fas fa-comments"></i>
+            <h3>Nenhum comentário ainda</h3>
+            <p>Seja o primeiro a comentar sobre este material!</p>
+          </div>
+        `;
+      }
+      
+      materialContent.innerHTML = `
+        <div class="file-card">
+          <div class="file-icon">${fileIcon}</div>
+          <div class="file-info">
+            <h3>${material.name}</h3>
+            <p>${material.description}</p>
+            ${material.observation ? `<p style="color: var(--roxo-claro); font-size: var(--fonte-sm);">${material.observation}</p>` : ''}
+            ${material.tags && material.tags.length > 0 ? `
+              <div class="material-tags">
+                ${material.tags.map(tag => `<span class="material-tag">#${tag}</span>`).join('')}
+              </div>
+            ` : ''}
+            <div style="color: var(--texto-cinza); font-size: var(--fonte-sm); margin-top: var(--espaco-sm);">
+              <p><i class="fas fa-user"></i> Enviado por: ${material.author}</p>
+              <p><i class="fas fa-calendar-alt"></i> Data: ${formattedDate} às ${formattedTime}</p>
+              ${!isUrlMaterial ? `<p><i class="fas fa-download"></i> Downloads: ${material.downloads || 0}</p>` : ''}
+              <p><i class="fas fa-eye"></i> Visualizações: ${material.views || 0}</p>
+              <p><i class="fas fa-comment"></i> Comentários: ${materialComments.length}</p>
+            </div>
+          </div>
+          <div class="file-actions">
+            ${!isUrlMaterial ? `
+              <button class="btn btn-primary" onclick="downloadMaterial('${material.name}', '${material.originalName}')">
+                <i class="fas fa-download"></i> Baixar
+              </button>
+            ` : `
+              <button class="btn btn-primary" onclick="accessUrlMaterial('${material.url}')">
+                <i class="fas fa-external-link-alt"></i> Acessar
+              </button>
+            `}
+            <button class="btn btn-secondary" onclick="openCommentModal('${material.id}', '${material.name}')">
+              <i class="fas fa-comment"></i> Comentar
+            </button>
+            <button class="btn btn-secondary" onclick="saveMaterial('${material.id}')">
+              <i class="fas fa-bookmark"></i> Salvar
+            </button>
+          </div>
+        </div>
+
+        <div class="rating-section">
+          <h3>Avaliações</h3>
+          <div class="rating-stats">
+            <div class="rating-average">${averageRating > 0 ? averageRating.toFixed(1) : '0.0'}</div>
+            <div>
+              <div class="rating-stars">${ratingStars}</div>
+              <div style="color: var(--texto-cinza); font-size: var(--fonte-sm); margin-top: var(--espaco-xs);">
+                ${ratings.length} avaliação${ratings.length !== 1 ? 's' : ''}
+              </div>
+            </div>
+            <div class="rating-breakdown">
+              ${ratingBreakdownHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="comments-section">
+          <h3>Comentários</h3>
+          ${commentsHtml}
+        </div>
+      `;
+    }
+
+    function saveMaterial(materialId) {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para salvar materiais.');
+        return;
+      }
+
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      let savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const materialToSave = allMaterials.find(m => m.id === materialId);
+      
+      if (materialToSave) {
+        if (!savedMaterials.some(m => m.id === materialId)) {
+          savedMaterials.push(materialToSave);
+          localStorage.setItem(savedMaterialsKey, JSON.stringify(savedMaterials));
+          alert('Material salvo com sucesso!');
+        } else {
+          alert('Este material já está salvo na sua biblioteca.');
+        }
+      }
+    }
+
+    function openCommentModal(materialId, materialName) {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para comentar.');
+        return;
+      }
+
+      window.location.href = `inicio.html#comment-${materialId}`;
+    }
+    
+    function loadUploadedMaterials() {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const userName = localStorage.getItem('userName') || 'Usuário Desconhecido';
+      const materialsList = document.getElementById("materialsList");
+      materialsList.innerHTML = '';
+      
+      let hasUserMaterials = false;
+
+      allMaterials.forEach(material => {
+        if (material.author === userName) {
+          hasUserMaterials = true;
+          const uploadDate = new Date(material.uploadDate);
+          const formattedDate = uploadDate.toLocaleDateString('pt-BR');
+          const formattedTime = uploadDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          
+          const isUrlMaterial = material.materialType === 'url';
+          const fileIcon = isUrlMaterial ? '🌐' : getFileIcon(material.type.toLowerCase());
+          const fileInfo = isUrlMaterial ? 
+            `🔗 ${material.url}` : 
+            `<i class="fas fa-file"></i> ${material.originalName} • ${(material.size / (1024*1024)).toFixed(2)} MB • ${material.type}`;
+          
+          const materialElement = document.createElement("div");
+          materialElement.className = "file-card";
+          materialElement.innerHTML = `
+            <div class="file-icon">${fileIcon}</div>
+            <div class="file-info">
+              <h3>${material.name}</h3>
+              <p>${material.description}</p>
+              ${material.observation ? `<p style="color: var(--roxo-claro); font-size: var(--fonte-sm);">${material.observation}</p>` : ''}
+              ${material.tags && material.tags.length > 0 ? `
+                <div class="material-tags">
+                  ${material.tags.map(tag => `<span class="material-tag">#${tag}</span>`).join('')}
+                </div>
+              ` : ''}
+              <div style="color: var(--texto-cinza); font-size: var(--fonte-sm); margin-top: var(--espaco-xs);">
+                <p>Enviado em: ${formattedDate} às ${formattedTime}</p>
+                ${!isUrlMaterial ? `<p>Downloads: ${material.downloads || 0}</p>` : ''}
+                <p>Visualizações: ${material.views || 0}</p>
+              </div>
+            </div>
+            <div class="file-actions">
+              ${!isUrlMaterial ? `
+                <button class="btn btn-primary" onclick="downloadMaterial('${material.name}', '${material.originalName}')">
+                  <i class="fas fa-download"></i> Baixar
+                </button>
+              ` : `
+                <button class="btn btn-primary" onclick="accessUrlMaterial('${material.url}')">
+                  <i class="fas fa-external-link-alt"></i> Acessar
+                </button>
+              `}
+              <button class="btn btn-secondary" onclick="previewMaterial('${material.name}')">
+                <i class="fas fa-eye"></i> Visualizar
+              </button>
+              <button class="btn btn-danger" onclick="removeMaterial(this, '${material.name}')">
+                <i class="fas fa-trash"></i> Remover
+              </button>
+            </div>
+          `;
+          materialsList.appendChild(materialElement);
+        }
+      });
+      
+      if (hasUserMaterials) {
+        document.getElementById("uploadedMaterials").style.display = "block";
+      } else {
+        document.getElementById("uploadedMaterials").style.display = "block";
+        materialsList.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-file-upload"></i>
+            <h3>Nenhum material enviado</h3>
+            <p>Compartilhe seu primeiro material educacional!</p>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

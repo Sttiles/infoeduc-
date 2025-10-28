@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoEduc - Início</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+      transition: all var(--transicao-normal);
+    }
+    
+    .mobile-header {
+      display: none;
+      background: var(--preto-card);
+      padding: var(--espaco-sm) var(--espaco-md);
+      border-bottom: 1px solid var(--preto-borda);
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--roxo-claro);
+      font-size: var(--fonte-lg);
+      cursor: pointer;
+      padding: var(--espaco-xs);
+      border-radius: var(--radius);
+      transition: all var(--transicao-normal);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .menu-toggle:hover {
+      background: rgba(123, 31, 162, 0.2);
+    }
+    
+    .mobile-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-sm);
+      color: var(--roxo-claro);
+      font-weight: bold;
+      font-size: var(--fonte-base);
+    }
+    
+    .mobile-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--roxo-primario);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: var(--fonte-sm);
+      color: white;
+    }
+    
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 998;
+      backdrop-filter: blur(3px);
+    }
+    
+    .sidebar {
+      background: var(--preto-card);
+      padding: var(--espaco-lg) var(--espaco-md);
+      border-right: 1px solid var(--preto-borda);
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      transition: all var(--transicao-normal);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--espaco-lg);
+      padding-bottom: var(--espaco-md);
+      border-bottom: 1px solid var(--preto-borda);
+      gap: var(--espaco-sm);
+    }
+    
+    .sidebar-header h3 {
+      color: var(--roxo-claro);
+      font-size: var(--fonte-lg);
+      font-weight: 600;
+    }
+    
+    .sidebar-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--roxo-primario);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: var(--fonte-sm);
+      flex-shrink: 0;
+    }
+    
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--espaco-xs);
+      flex-grow: 1;
+    }
+    
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      padding: var(--espaco-sm) var(--espaco-md);
+      color: var(--texto-cinza);
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all var(--transicao-normal);
+      font-size: var(--fonte-sm);
+      gap: var(--espaco-md);
+    }
+    
+    .sidebar-nav a i {
+      width: 18px;
+      text-align: center;
+      font-size: var(--fonte-base);
+    }
+    
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: rgba(123, 31, 162, 0.2);
+      color: var(--roxo-claro);
+      transform: translateX(3px);
+    }
+    
+    .sidebar-nav a.active {
+      background: rgba(123, 31, 162, 0.3);
+      font-weight: 500;
+    }
+    
+    .main-content {
+      padding: var(--espaco-xl);
+      background-color: var(--preto-fundo);
+      transition: all var(--transicao-normal);
+      min-height: calc(100vh - 60px);
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--espaco-xl);
+    }
+    
+    .search-bar {
+      position: relative;
+      margin-bottom: var(--espaco-xl);
+      max-width: 600px;
+      width: 100%;
+    }
+    
+    .search-bar input {
+      width: 100%;
+      padding: var(--espaco-md) var(--espaco-lg) var(--espaco-md) var(--espaco-2xl);
+      background-color: var(--preto-card);
+      border: 2px solid var(--preto-borda);
+      border-radius: var(--radius-grande);
+      color: var(--texto-branco);
+      font-size: var(--fonte-base);
+      transition: all var(--transicao-normal);
+      height: 50px;
+    }
+    
+    .search-bar input:focus {
+      border-color: var(--roxo-primario);
+      box-shadow: 0 0 0 3px rgba(123, 31, 162, 0.1);
+      outline: none;
+    }
+    
+    .search-bar i {
+      position: absolute;
+      left: var(--espaco-lg);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--texto-cinza);
+      font-size: var(--fonte-base);
+    }
+    
+    .section-title {
+      font-size: var(--fonte-xl);
+      margin-bottom: var(--espaco-lg);
+      color: var(--texto-branco);
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-md);
+      font-weight: 600;
+    }
+    
+    .section-title i {
+      color: var(--roxo-primario);
+      font-size: var(--fonte-lg);
+    }
+    
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--espaco-lg);
+      margin-bottom: var(--espaco-2xl);
+    }
+    
+    .material-card {
+      background: var(--preto-card);
+      border-radius: var(--radius-grande);
+      padding: var(--espaco-lg);
+      border: 1px solid var(--preto-borda);
+      transition: all var(--transicao-normal);
+      display: flex;
+      flex-direction: column;
+      height: fit-content;
+    }
+    
+    .material-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--roxo-primario);
+      box-shadow: var(--shadow-destaque);
+    }
+    
+    .material-card h3 {
+      font-size: var(--fonte-base);
+      margin-bottom: var(--espaco-sm);
+      color: var(--texto-branco);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    
+    .material-card p {
+      color: var(--texto-cinza);
+      margin-bottom: var(--espaco-md);
+      font-size: var(--fonte-sm);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    
+    .material-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      font-size: var(--fonte-xs);
+      color: var(--texto-cinza);
+      padding-top: var(--espaco-sm);
+      border-top: 1px solid var(--preto-borda);
+    }
+    
+    .material-actions {
+      display: flex;
+      gap: var(--espaco-sm);
+      margin-top: var(--espaco-md);
+    }
+    
+    .material-actions .btn {
+      flex: 1;
+      padding: var(--espaco-sm);
+      font-size: var(--fonte-xs);
+      min-height: auto;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: var(--espaco-xs) var(--espaco-sm);
+      border-radius: 50px;
+      font-size: var(--fonte-xs);
+      font-weight: 500;
+      margin-bottom: var(--espaco-md);
+    }
+    
+    .badge-purple {
+      background: rgba(123, 31, 162, 0.2);
+      color: var(--roxo-claro);
+    }
+    
+    .badge-green {
+      background: rgba(76, 175, 80, 0.2);
+      color: var(--sucesso);
+    }
+    
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--erro);
+      cursor: pointer;
+      padding: var(--espaco-sm) var(--espaco-md);
+      text-align: left;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      border-radius: var(--radius);
+      transition: all var(--transicao-normal);
+      font-size: var(--fonte-sm);
+      gap: var(--espaco-md);
+      margin-top: auto;
+    }
+    
+    .logout-btn i {
+      width: 18px;
+      text-align: center;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .material-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espaco-xs);
+      margin: var(--espaco-xs) 0;
+    }
+    
+    .material-tag {
+      background: rgba(123, 31, 162, 0.2);
+      color: var(--roxo-claro);
+      padding: var(--espaco-xs) var(--espaco-sm);
+      border-radius: 12px;
+      font-size: var(--fonte-xs);
+    }
+
+    .rating-stars {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-xs);
+      margin: var(--espaco-xs) 0;
+    }
+    
+    .star {
+      color: #ffc107;
+      font-size: var(--fonte-xs);
+      cursor: pointer;
+      transition: all var(--transicao-rapida);
+    }
+    
+    .star:hover {
+      transform: scale(1.2);
+    }
+    
+    .star.empty {
+      color: var(--texto-cinza);
+    }
+    
+    .rating-value {
+      margin-left: var(--espaco-xs);
+      font-weight: bold;
+      color: var(--texto-cinza);
+      font-size: var(--fonte-xs);
+    }
+
+    .comment-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .comment-modal-content {
+      background-color: var(--preto-card);
+      margin: auto;
+      padding: var(--espaco-xl);
+      border: 1px solid var(--preto-borda);
+      border-radius: var(--radius-grande);
+      width: 90%;
+      max-width: 550px;
+      box-shadow: var(--shadow-destaque);
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comment-modal-content h3 {
+      color: var(--roxo-claro);
+      margin-bottom: var(--espaco-lg);
+      font-size: var(--fonte-lg);
+      text-align: center;
+    }
+
+    .comment-modal-content textarea {
+      width: 100%;
+      padding: var(--espaco-md);
+      margin-bottom: var(--espaco-md);
+      border-radius: var(--radius);
+      border: 2px solid var(--preto-borda);
+      background-color: var(--preto-fundo);
+      color: var(--texto-branco);
+      resize: vertical;
+      min-height: 100px;
+      max-height: 250px;
+      font-size: var(--fonte-base);
+      transition: border-color var(--transicao-normal);
+      font-family: var(--fonte-texto);
+    }
+
+    .comment-modal-content textarea:focus {
+      border-color: var(--roxo-primario);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(123, 31, 162, 0.1);
+    }
+
+    .comment-modal-content .btn-group {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--espaco-sm);
+      margin-top: var(--espaco-md);
+    }
+
+    .comment-modal-content .close-button {
+      position: absolute;
+      top: var(--espaco-md);
+      right: var(--espaco-md);
+      color: var(--texto-cinza);
+      font-size: var(--fonte-xl);
+      font-weight: bold;
+      cursor: pointer;
+      transition: color var(--transicao-normal);
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+
+    .comment-modal-content .close-button:hover,
+    .comment-modal-content .close-button:focus {
+      color: var(--roxo-primario);
+      background: rgba(123, 31, 162, 0.1);
+    }
+
+    .comments-list {
+      margin-top: var(--espaco-xl);
+      border-top: 1px solid var(--preto-borda);
+      padding-top: var(--espaco-lg);
+    }
+
+    .comments-list h4 {
+      color: var(--roxo-primario);
+      margin-bottom: var(--espaco-md);
+      font-size: var(--fonte-base);
+    }
+
+    .comment-item {
+      background-color: var(--preto-fundo);
+      padding: var(--espaco-md);
+      border-radius: var(--radius);
+      margin-bottom: var(--espaco-sm);
+      border: 1px solid var(--preto-borda);
+      box-shadow: var(--shadow-clara);
+      transition: transform var(--transicao-normal);
+    }
+
+    .comment-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .comment-item strong {
+      color: var(--roxo-claro);
+      font-size: var(--fonte-sm);
+    }
+
+    .comment-item small {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-xs);
+      margin-left: var(--espaco-sm);
+      opacity: 0.8;
+    }
+
+    .comment-item p {
+      color: var(--texto-branco);
+      margin-top: var(--espaco-xs);
+      line-height: 1.6;
+      font-size: var(--fonte-sm);
+    }
+
+    .comments-list p {
+      color: var(--texto-cinza);
+      font-style: italic;
+      text-align: left;
+      padding: var(--espaco-md);
+      overflow-wrap: break-word;
+    }
+
+    .rating-section {
+      margin-bottom: var(--espaco-md);
+      padding: var(--espaco-md);
+      background: var(--preto-fundo);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+    }
+
+    .rating-section h4 {
+      color: var(--roxo-primario);
+      margin-bottom: var(--espaco-sm);
+      font-size: var(--fonte-sm);
+    }
+
+    .current-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-sm);
+      margin-top: var(--espaco-sm);
+    }
+
+    .current-rating span {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard {
+        grid-template-columns: 220px 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .mobile-header {
+        display: flex;
+      }
+      
+      .dashboard {
+        grid-template-columns: 1fr;
+        margin-top: 120px;
+      }
+      
+      .sidebar {
+        position: fixed;
+        width: 280px;
+        height: 100vh;
+        z-index: 999;
+        left: -280px;
+        top: 60px;
+        transform: translateX(0);
+        transition: transform var(--transicao-normal);
+      }
+      
+      .sidebar.active {
+        transform: translateX(280px);
+      }
+      
+      .main-content {
+        padding: var(--espaco-lg);
+        width: 100%;
+      }
+      
+      .material-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: var(--espaco-md);
+      }
+      
+      .sidebar-overlay.active {
+        display: block;
+      }
+
+      .material-actions {
+        flex-direction: column;
+      }
+
+      .material-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .search-bar {
+        max-width: 100%;
+      }
+
+      .search-bar input {
+        height: 45px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .material-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .main-content {
+        padding: var(--espaco-md);
+      }
+      
+      .section-title {
+        font-size: var(--fonte-lg);
+      }
+
+      .mobile-header {
+        height: 50px;
+        top: 50px;
+      }
+
+      .sidebar {
+        top: 50px;
+        height: calc(100vh - 50px);
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--espaco-2xl);
+      color: var(--texto-cinza);
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      margin-bottom: var(--espaco-md);
+      color: var(--roxo-claro);
+    }
+
+    .empty-state h3 {
+      color: var(--texto-cinza);
+      margin-bottom: var(--espaco-sm);
+      font-size: var(--fonte-lg);
+    }
+
+    .empty-state p {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+  </style>
+</head>
+<body>
+  <header class="accessibility-header">
+    <!-- REMOVIDO: "Pular para conteúdo principal" -->
+    
+    <div class="accessibility-controls">
+      <div class="theme-controls">
+        <button class="theme-btn active" data-theme="noturno">
+          <i class="fas fa-moon"></i> Escuro
+        </button>
+        <button class="theme-btn" data-theme="claro">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+      </div>
+      
+      <div class="font-controls">
+        <button class="font-btn" data-size="pequena">A-</button>
+        <button class="font-btn active" data-size="normal">A</button>
+        <button class="font-btn" data-size="grande">A+</button>
+        <button class="font-btn" data-size="muito-grande">A++</button>
+      </div>
+      
+      <label class="high-contrast-toggle">
+        <input type="checkbox">
+        <span>Alto Contraste</span>
+      </label>
+    </div>
+  </header>
+
+  <div class="mobile-header">
+    <button class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-logo">
+      <div class="mobile-logo-icon">IE</div>
+      <span>InfoEduc</span>
+    </div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">IE</div>
+        <h3>InfoEduc</h3>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="active"><i class="fas fa-home"></i> Início</a>
+        <a href="perfil.html"><i class="fas fa-user"></i> Meu Perfil</a>
+        <a href="material.html"><i class="fas fa-book"></i> Materiais</a>
+        
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Sair
+        </button>
+      </nav>
+    </aside>
+    
+    <main class="main-content" id="main-content">
+      <div class="header">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar por nome, autor, tags ou descrição..." id="searchInput">
+        </div>
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-fire"></i> Materiais em Destaque</h2>
+      
+      <div class="material-grid" id="featuredMaterials">
+        <!-- Materiais em destaque serão carregados aqui -->
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-history"></i> Recentemente Visualizados</h2>
+      
+      <div class="material-grid" id="recentMaterials">
+        <!-- Materiais recentes serão carregados aqui -->
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-book-open"></i> Todos os Materiais</h2>
+      
+      <div class="material-grid" id="allMaterials">
+        <!-- Todos os materiais serão carregados aqui -->
+      </div>
+    </main>
+  </div>
+
+  <div id="commentModal" class="comment-modal" style="display: none;">
+    <div class="comment-modal-content">
+      <span class="close-button" onclick="closeCommentModal()">&times;</span>
+      <h3 id="commentModalTitle">Comentários para o Material</h3>
+      
+      <div class="rating-section">
+        <h4>Avalie este material:</h4>
+        <div class="rating-stars" id="ratingStars">
+          <i class="fas fa-star star" data-rating="1"></i>
+          <i class="fas fa-star star" data-rating="2"></i>
+          <i class="fas fa-star star" data-rating="3"></i>
+          <i class="fas fa-star star" data-rating="4"></i>
+          <i class="fas fa-star star" data-rating="5"></i>
+        </div>
+        <div class="current-rating">
+          <span>Sua avaliação: </span>
+          <span id="currentRatingValue">0</span>
+          <span>/5</span>
+        </div>
+      </div>
+      
+      <textarea id="commentInput" placeholder="Escreva seu comentário aqui..."></textarea>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="closeCommentModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitComment()">Enviar Comentário</button>
+      </div>
+      <div class="comments-list" id="commentsList">
+        <h4>Comentários Anteriores</h4>
+        <!-- Comentários serão carregados aqui -->
+      </div>
+    </div>
+  </div>
+
+  <script src="accessibility.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      
+      function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+      }
+      
+      menuToggle.addEventListener('click', toggleSidebar);
+      sidebarOverlay.addEventListener('click', toggleSidebar);
+      
+      const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+      sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            toggleSidebar();
+          }
+        });
+      });
+      
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        if (confirm('Deseja realmente sair da sua conta?')) {
+          localStorage.removeItem('userEmail');
+          localStorage.removeItem('userName');
+          localStorage.removeItem('aboutText');
+          localStorage.removeItem('recentMaterials');
+          window.location.href = 'index.html';
+        }
+      });
+      
+      loadMaterials();
+      
+      document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const allCards = document.querySelectorAll('.material-card');
+        
+        allCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const author = card.querySelector('.material-meta span:first-child').textContent.toLowerCase();
+          const tags = card.getAttribute('data-tags') || '';
+          const description = card.getAttribute('data-description') || '';
+          
+          if (title.includes(searchTerm) || 
+              author.includes(searchTerm) || 
+              tags.includes(searchTerm) ||
+              description.includes(searchTerm)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+
+      initializeSampleMaterials();
+    });
+    
+    function createMaterialCard(material) {
+      const card = document.createElement('div');
+      card.className = 'material-card';
+      card.setAttribute('data-tags', (material.tags || []).join(' ').toLowerCase());
+      card.setAttribute('data-description', (material.description || '').toLowerCase());
+      
+      const isUrlMaterial = material.materialType === 'url';
+      const typeBadge = isUrlMaterial ? 
+        '<span class="badge badge-green"><i class="fas fa-external-link-alt"></i> Link Externo</span>' : 
+        '<span class="badge badge-purple"><i class="fas fa-file"></i> Arquivo</span>';
+      
+      // Calcular avaliação média
+      const ratings = getMaterialRatings(material.id);
+      const averageRating = calculateAverageRating(ratings);
+      const ratingStars = renderStars(averageRating, false);
+      
+      card.innerHTML = `
+        ${material.isNew ? '<span class="badge badge-purple">Novo</span>' : ''}
+        ${typeBadge}
+        <h3>${material.name}</h3>
+        <p style="color: var(--texto-cinza); font-style: italic; margin-bottom: var(--espaco-md);">
+          ${material.description || 'Sem descrição'}
+        </p>
+        ${material.tags && material.tags.length > 0 ? `
+          <div class="material-tags">
+            ${material.tags.map(tag => `<span class="material-tag">#${tag}</span>`).join('')}
+          </div>
+        ` : ''}
+        <div class="rating-stars">
+          ${ratingStars}
+          <span class="rating-value">${averageRating > 0 ? averageRating.toFixed(1) : 'Sem avaliações'}</span>
+        </div>
+        <div class="material-meta">
+          <span><i class="far fa-user"></i> ${material.author}</span>
+          <span><i class="far fa-clock"></i> ${formatTime(new Date(material.uploadDate))}</span>
+        </div>
+        <div class="material-actions">
+          <button class="btn btn-primary" onclick="accessMaterial('${material.id}')">
+            ${isUrlMaterial ? '<i class="fas fa-external-link-alt"></i> Acessar' : 'Acessar'}
+          </button>
+          <button class="btn btn-secondary" onclick="saveMaterial('${material.id}')"><i class="far fa-bookmark"></i> Salvar</button>
+          <button class="btn btn-secondary" onclick="openCommentModal('${material.id}', '${material.name}')"><i class="far fa-comment"></i> Comentar</button>
+        </div>
+      `;
+      return card;
+    }
+    
+    function formatTime(date) {
+      return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+    
+    function accessMaterial(materialId) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const material = allMaterials.find(m => m.id === materialId);
+      
+      if (material) {
+        const recentMaterials = JSON.parse(localStorage.getItem('recentMaterials')) || [];
+        if (!recentMaterials.some(m => m.id === materialId)) {
+          recentMaterials.unshift(material);
+          localStorage.setItem('recentMaterials', JSON.stringify(recentMaterials.slice(0, 3)));
+        }
+        
+        localStorage.setItem('currentMaterial', JSON.stringify(material));
+        window.location.href = 'material.html?view=' + materialId;
+      }
+    }
+    
+    function saveMaterial(materialId) {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para salvar materiais.');
+        return;
+      }
+
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      let savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const materialToSave = allMaterials.find(m => m.id === materialId);
+      
+      if (materialToSave) {
+        if (!savedMaterials.some(m => m.id === materialId)) {
+          savedMaterials.push(materialToSave);
+          localStorage.setItem(savedMaterialsKey, JSON.stringify(savedMaterials));
+          alert('Material salvo com sucesso!');
+        } else {
+          alert('Este material já está salvo na sua biblioteca.');
+        }
+      } else {
+        alert('Material não encontrado para salvar.');
+      }
+    }
+    
+    function loadMaterials() {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      allMaterials.sort((a, b) => new Date(b.uploadDate) - new Date(a.uploadDate));
+      
+      const featuredContainer = document.getElementById('featuredMaterials');
+      featuredContainer.innerHTML = '';
+      
+      if (allMaterials.length === 0) {
+        featuredContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>Nenhum material disponível</h3>
+            <p>Seja o primeiro a compartilhar um material educacional!</p>
+            <button class="btn btn-primary mt-3" onclick="window.location.href='material.html'">
+              <i class="fas fa-upload"></i> Compartilhar Material
+            </button>
+          </div>
+        `;
+      } else {
+        allMaterials.slice(0, 2).forEach(material => {
+          featuredContainer.appendChild(createMaterialCard(material));
+        });
+      }
+      
+      const recentContainer = document.getElementById('recentMaterials');
+      recentContainer.innerHTML = '';
+      const recentMaterials = JSON.parse(localStorage.getItem('recentMaterials')) || [];
+      
+      if (recentMaterials.length === 0) {
+        recentContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-history"></i>
+            <h3>Nenhum material recente</h3>
+            <p>Os materiais que você visualizar aparecerão aqui.</p>
+          </div>
+        `;
+      } else {
+        recentMaterials.forEach(material => {
+          recentContainer.appendChild(createMaterialCard(material));
+        });
+      }
+      
+      const allContainer = document.getElementById('allMaterials');
+      allContainer.innerHTML = '';
+      
+      if (allMaterials.length === 0) {
+        allContainer.innerHTML = '';
+      } else {
+        allMaterials.forEach(material => {
+          allContainer.appendChild(createMaterialCard(material));
+        });
+      }
+    }
+
+    function initializeSampleMaterials() {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      
+      if (allMaterials.length === 0) {
+        const sampleMaterials = [
+          {
+            id: 'mat-1',
+            name: 'Introdução à Programação Web',
+            description: 'Material introdutório sobre HTML, CSS e JavaScript para iniciantes',
+            materialType: 'file',
+            author: 'Sistema InfoEduc',
+            type: 'PDF',
+            uploadDate: new Date().toISOString(),
+            tags: ['programação', 'web', 'html', 'css', 'javascript'],
+            isNew: true,
+            downloads: 0
+          },
+          {
+            id: 'mat-2',
+            name: 'Matemática Básica - Álgebra',
+            description: 'Conceitos fundamentais de álgebra com exercícios resolvidos',
+            materialType: 'file',
+            author: 'Sistema InfoEduc',
+            type: 'PDF',
+            uploadDate: new Date(Date.now() - 86400000).toISOString(),
+            tags: ['matemática', 'álgebra', 'exercícios'],
+            isNew: false,
+            downloads: 0
+          }
+        ];
+        
+        localStorage.setItem('allMaterials', JSON.stringify(sampleMaterials));
+        loadMaterials();
+      }
+    }
+
+    // Sistema de Avaliações
+    function getMaterialRatings(materialId) {
+      const allRatings = JSON.parse(localStorage.getItem('allRatings')) || {};
+      return allRatings[materialId] || [];
+    }
+
+    function calculateAverageRating(ratings) {
+      if (ratings.length === 0) return 0;
+      const sum = ratings.reduce((total, rating) => total + rating.rating, 0);
+      return sum / ratings.length;
+    }
+
+    function renderStars(rating, interactive = false) {
+      let starsHtml = '';
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      
+      for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+          starsHtml += `<i class="fas fa-star star" data-rating="${i}"></i>`;
+        } else if (i === fullStars + 1 && hasHalfStar) {
+          starsHtml += `<i class="fas fa-star-half-alt star" data-rating="${i}"></i>`;
+        } else {
+          starsHtml += `<i class="far fa-star star" data-rating="${i}"></i>`;
+        }
+      }
+      
+      return starsHtml;
+    }
+
+    // Modal de Comentários com Avaliação
+    let currentMaterialIdForComments = null;
+    let currentUserRating = 0;
+
+    function openCommentModal(materialId, materialName) {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para comentar.');
+        return;
+      }
+
+      currentMaterialIdForComments = materialId;
+      currentUserRating = 0;
+      
+      document.getElementById('commentModalTitle').textContent = `Comentários para: ${materialName}`;
+      document.getElementById('commentInput').value = '';
+      document.getElementById('currentRatingValue').textContent = '0';
+      
+      // Configurar estrelas interativas
+      setupRatingStars();
+      loadComments(materialId);
+      document.getElementById('commentModal').style.display = 'flex';
+    }
+
+    function setupRatingStars() {
+      const stars = document.querySelectorAll('#ratingStars .star');
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          currentUserRating = rating;
+          document.getElementById('currentRatingValue').textContent = rating;
+          updateStarsDisplay(rating);
+        });
+        
+        star.addEventListener('mouseover', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          updateStarsDisplay(rating, true);
+        });
+      });
+
+      document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+        updateStarsDisplay(currentUserRating);
+      });
+    }
+
+    function updateStarsDisplay(rating, isHover = false) {
+      const stars = document.querySelectorAll('#ratingStars .star');
+      stars.forEach((star, index) => {
+        const starRating = index + 1;
+        if (starRating <= rating) {
+          star.className = 'fas fa-star star';
+        } else {
+          star.className = 'far fa-star star';
+        }
+        
+        if (isHover) {
+          star.style.transform = 'scale(1.1)';
+        } else {
+          star.style.transform = 'scale(1)';
+        }
+      });
+    }
+
+    function closeCommentModal() {
+      document.getElementById('commentModal').style.display = 'none';
+      currentMaterialIdForComments = null;
+      currentUserRating = 0;
+    }
+
+    function loadComments(materialId) {
+      const allComments = JSON.parse(localStorage.getItem('allComments')) || {};
+      const materialComments = allComments[materialId] || [];
+      const commentsListDiv = document.getElementById('commentsList');
+      commentsListDiv.innerHTML = '<h4>Comentários Anteriores</h4>';
+
+      if (materialComments.length === 0) {
+        commentsListDiv.innerHTML += '<p style="color: var(--texto-cinza);">Nenhum comentário ainda.</p>';
+        return;
+      }
+
+      materialComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      materialComments.forEach(comment => {
+        const commentItem = document.createElement('div');
+        commentItem.className = 'comment-item';
+        
+        const ratingStars = comment.rating ? renderStars(comment.rating, false) : '';
+        
+        commentItem.innerHTML = `
+          <div style="display: flex; justify-content: between; align-items: start; margin-bottom: var(--espaco-xs);">
+            <div>
+              <strong>${comment.author}</strong> 
+              <small>${new Date(comment.timestamp).toLocaleString('pt-BR')}</small>
+            </div>
+            ${comment.rating ? `
+              <div class="rating-stars" style="margin-left: auto;">
+                ${ratingStars}
+                <span class="rating-value">${comment.rating}</span>
+              </div>
+            ` : ''}
+          </div>
+          <p>${comment.text}</p>
+        `;
+        commentsListDiv.appendChild(commentItem);
+      });
+    }
+
+    function submitComment() {
+      const commentText = document.getElementById('commentInput').value.trim();
+      
+      if (!commentText && currentUserRating === 0) {
+        alert('Por favor, escreva um comentário ou dê uma avaliação.');
+        return;
+      }
+
+      const userEmail = localStorage.getItem('userEmail');
+      const userName = localStorage.getItem('userName') || userEmail.split('@')[0];
+      
+      const newComment = {
+        author: userName,
+        text: commentText,
+        rating: currentUserRating,
+        timestamp: new Date().toISOString()
+      };
+
+      // Salvar comentário
+      const allComments = JSON.parse(localStorage.getItem('allComments')) || {};
+      if (!allComments[currentMaterialIdForComments]) {
+        allComments[currentMaterialIdForComments] = [];
+      }
+      allComments[currentMaterialIdForComments].push(newComment);
+      localStorage.setItem('allComments', JSON.stringify(allComments));
+
+      // Salvar avaliação se houver
+      if (currentUserRating > 0) {
+        const allRatings = JSON.parse(localStorage.getItem('allRatings')) || {};
+        if (!allRatings[currentMaterialIdForComments]) {
+          allRatings[currentMaterialIdForComments] = [];
+        }
+        
+        // Remover avaliação anterior do mesmo usuário
+        allRatings[currentMaterialIdForComments] = allRatings[currentMaterialIdForComments].filter(
+          rating => rating.userEmail !== userEmail
+        );
+        
+        allRatings[currentMaterialIdForComments].push({
+          userEmail: userEmail,
+          rating: currentUserRating,
+          timestamp: new Date().toISOString()
+        });
+        
+        localStorage.setItem('allRatings', JSON.stringify(allRatings));
+      }
+
+      alert((currentUserRating > 0 ? 'Avaliação e c' : 'C') + 'omentário enviado com sucesso!');
+      document.getElementById('commentInput').value = '';
+      currentUserRating = 0;
+      document.getElementById('currentRatingValue').textContent = '0';
+      updateStarsDisplay(0);
+      loadComments(currentMaterialIdForComments);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCommentModal();
+      }
+    });
+  </script>
+</body>
+</html>

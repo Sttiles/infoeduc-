@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil - InfoEduc</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background-color: var(--preto-fundo);
+      color: var(--texto-branco);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: var(--espaco-xl);
+    }
+
+    .back-to-home {
+      position: fixed;
+      top: 70px;
+      right: var(--espaco-xl);
+      background: var(--roxo-primario);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      transition: all var(--transicao-normal);
+      text-decoration: none;
+    }
+
+    .back-to-home:hover {
+      background: var(--roxo-escuro);
+      transform: translateY(-2px);
+    }
+
+    .profile-header {
+      text-align: center;
+      padding: var(--espaco-xl);
+      background: var(--preto-card);
+      border-radius: var(--radius);
+      margin-bottom: var(--espaco-xl);
+      border: 1px solid var(--preto-borda);
+      position: relative;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      background: var(--roxo-primario);
+      border-radius: 50%;
+      margin: 0 auto var(--espaco-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fonte-xl);
+      font-weight: bold;
+      color: white;
+      border: 3px solid var(--roxo-claro);
+    }
+
+    .profile-header h1 {
+      font-size: var(--fonte-xl);
+      margin-bottom: var(--espaco-xs);
+      color: var(--texto-branco);
+    }
+
+    .profile-header p {
+      color: var(--texto-cinza);
+      margin-bottom: var(--espaco-md);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--espaco-md);
+      margin: var(--espaco-xl) 0;
+    }
+
+    .stat-card {
+      background: var(--preto-card);
+      padding: var(--espaco-lg);
+      border-radius: var(--radius);
+      text-align: center;
+      border: 1px solid var(--preto-borda);
+      transition: all var(--transicao-normal);
+    }
+
+    .stat-card:hover {
+      border-color: var(--roxo-primario);
+    }
+
+    .stat-number {
+      font-size: var(--fonte-2xl);
+      font-weight: bold;
+      color: var(--roxo-primario);
+      margin-bottom: var(--espaco-xs);
+    }
+
+    .stat-label {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .card {
+      background: var(--preto-card);
+      border-radius: var(--radius);
+      padding: var(--espaco-lg);
+      margin-bottom: var(--espaco-lg);
+      border: 1px solid var(--preto-borda);
+      transition: all var(--transicao-normal);
+    }
+
+    .card:hover {
+      border-color: var(--roxo-primario);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--espaco-lg);
+      padding-bottom: var(--espaco-md);
+      border-bottom: 1px solid var(--preto-borda);
+    }
+
+    .section-title h2 {
+      font-size: var(--fonte-lg);
+      color: var(--roxo-claro);
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-md);
+    }
+
+    .edit-btn, .delete-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: var(--fonte-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-xs);
+      transition: all var(--transicao-normal);
+      padding: var(--espaco-xs);
+      border-radius: var(--radius);
+    }
+
+    .edit-btn {
+      color: var(--roxo-claro);
+    }
+
+    .edit-btn:hover {
+      color: var(--roxo-primario);
+      background: rgba(123, 31, 162, 0.1);
+    }
+
+    .delete-btn {
+      color: var(--erro);
+    }
+
+    .delete-btn:hover {
+      color: #ff5252;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .edit-form {
+      display: none;
+      margin-top: var(--espaco-md);
+    }
+
+    .edit-form input, .edit-form textarea {
+      width: 100%;
+      padding: var(--espaco-md);
+      margin-bottom: var(--espaco-md);
+      background: var(--preto-fundo);
+      border: 1px solid var(--preto-borda);
+      border-radius: var(--radius);
+      color: var(--texto-branco);
+      font-family: var(--fonte-texto);
+    }
+
+    .edit-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: var(--espaco-md);
+      justify-content: flex-end;
+    }
+
+    .email-display {
+      padding: var(--espaco-md);
+      margin-bottom: var(--espaco-md);
+      background: var(--preto-fundo);
+      border-radius: var(--radius);
+      color: var(--texto-cinza);
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-sm);
+    }
+
+    .material-item {
+      padding: var(--espaco-md) 0;
+      border-bottom: 1px solid var(--preto-borda);
+      transition: all var(--transicao-normal);
+    }
+
+    .material-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .material-item:last-child {
+      border-bottom: none;
+    }
+
+    .material-item h3 {
+      font-size: var(--fonte-base);
+      margin-bottom: var(--espaco-xs);
+      color: var(--texto-branco);
+    }
+
+    .material-item p {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+      margin-bottom: var(--espaco-sm);
+    }
+
+    .material-actions {
+      display: flex;
+      gap: var(--espaco-sm);
+      margin-top: var(--espaco-md);
+    }
+
+    .material-stats {
+      display: flex;
+      gap: var(--espaco-md);
+      margin-top: var(--espaco-xs);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-xs);
+      font-size: var(--fonte-sm);
+      color: var(--texto-cinza);
+    }
+
+    .stat-item i {
+      color: var(--roxo-claro);
+    }
+
+    .material-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espaco-xs);
+      margin: var(--espaco-xs) 0;
+    }
+
+    .tag {
+      background: rgba(123, 31, 162, 0.1);
+      color: var(--roxo-claro);
+      padding: var(--espaco-xs) var(--espaco-sm);
+      border-radius: 12px;
+      font-size: var(--fonte-xs);
+      border: 1px solid rgba(123, 31, 162, 0.2);
+    }
+
+    .rating-stars {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-xs);
+    }
+
+    .star {
+      color: #ffc107;
+      font-size: var(--fonte-sm);
+    }
+
+    .star.empty {
+      color: var(--texto-cinza);
+    }
+
+    .rating-value {
+      margin-left: var(--espaco-xs);
+      font-weight: bold;
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .filter-options {
+      display: flex;
+      gap: var(--espaco-md);
+      margin-bottom: var(--espaco-lg);
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      background: var(--preto-fundo);
+      color: var(--texto-branco);
+      border: 1px solid var(--preto-borda);
+      border-radius: var(--radius);
+      padding: var(--espaco-sm) var(--espaco-md);
+      cursor: pointer;
+      transition: all var(--transicao-normal);
+    }
+
+    .filter-select:focus {
+      border-color: var(--roxo-primario);
+      outline: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--espaco-xl);
+      color: var(--texto-cinza);
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      margin-bottom: var(--espaco-md);
+      color: var(--roxo-claro);
+    }
+
+    .user-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-lg);
+      margin: var(--espaco-lg) 0;
+      padding: var(--espaco-lg);
+      background: var(--preto-fundo);
+      border-radius: var(--radius);
+      border: 1px solid var(--preto-borda);
+    }
+
+    .rating-summary {
+      flex: 1;
+    }
+
+    .rating-average {
+      font-size: var(--fonte-2xl);
+      font-weight: bold;
+      color: var(--roxo-primario);
+    }
+
+    .rating-count {
+      color: var(--texto-cinza);
+      font-size: var(--fonte-sm);
+    }
+
+    .rating-breakdown {
+      flex: 2;
+    }
+
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--espaco-sm);
+      margin-bottom: var(--espaco-xs);
+    }
+
+    .bar-label {
+      width: 20px;
+      text-align: center;
+      color: var(--texto-cinza);
+    }
+
+    .bar-container {
+      flex: 1;
+      background: var(--preto-borda);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--roxo-primario);
+      border-radius: 10px;
+      transition: width var(--transicao-normal);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: var(--espaco-lg);
+      }
+
+      .profile-header {
+        padding: var(--espaco-lg);
+      }
+
+      .back-to-home {
+        top: 60px;
+        right: var(--espaco-lg);
+      }
+
+      .material-actions, .form-actions {
+        flex-direction: column;
+      }
+
+      .material-stats {
+        flex-direction: column;
+        gap: var(--espaco-xs);
+      }
+
+      .filter-options {
+        flex-direction: column;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .user-rating {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: var(--espaco-md);
+      }
+
+      .profile-header {
+        padding: var(--espaco-md);
+      }
+
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: var(--fonte-lg);
+      }
+
+      .card {
+        padding: var(--espaco-md);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header de Acessibilidade -->
+  <header class="accessibility-header">
+    <div class="accessibility-controls">
+      <div class="theme-controls">
+        <button class="theme-btn active" data-theme="noturno">
+          <i class="fas fa-moon"></i> Escuro
+        </button>
+        <button class="theme-btn" data-theme="claro">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+      </div>
+      
+      <div class="font-controls">
+        <button class="font-btn" data-size="pequena">A-</button>
+        <button class="font-btn active" data-size="normal">A</button>
+        <button class="font-btn" data-size="grande">A+</button>
+        <button class="font-btn" data-size="muito-grande">A++</button>
+      </div>
+      
+      <label class="high-contrast-toggle">
+        <input type="checkbox">
+        <span>Alto Contraste</span>
+      </label>
+    </div>
+  </header>
+
+  <a href="inicio.html" class="back-to-home">
+    <i class="fas fa-arrow-left"></i>
+  </a>
+
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-avatar" id="userAvatar">JS</div>
+      <h1 id="userName">João Silva</h1>
+      <p id="userEmail"></p>
+      <button class="btn btn-secondary" id="editProfileBtn" style="margin-top: var(--espaco-md);">
+        <i class="fas fa-user-edit"></i> Editar Perfil
+      </button>
+      
+      <div class="edit-form" id="profileEditForm">
+        <input type="text" id="editNameInput" placeholder="Seu nome" value="João Silva">
+        <div class="email-display">
+          <i class="fas fa-lock"></i> <span id="userEmailDisplay"></span> (email não pode ser alterado)
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveProfileBtn">
+            <i class="fas fa-save"></i> Salvar
+          </button>
+          <button class="btn btn-secondary" id="cancelProfileEditBtn">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estatísticas do Usuário -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaterials">0</div>
+        <div class="stat-label">Materiais Enviados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalDownloads">0</div>
+        <div class="stat-label">Total de Downloads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="averageRating">0.0</div>
+        <div class="stat-label">Avaliação Média</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="savedCount">0</div>
+        <div class="stat-label">Materiais Salvos</div>
+      </div>
+    </div>
+
+    <!-- Avaliações do Usuário -->
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-star"></i> Minhas Avaliações</h2>
+      </div>
+      <div class="user-rating">
+        <div class="rating-summary">
+          <div class="rating-average" id="userRatingAverage">0.0</div>
+          <div class="rating-stars" id="userRatingStars"></div>
+          <div class="rating-count" id="userRatingCount">0 avaliações</div>
+        </div>
+        <div class="rating-breakdown" id="ratingBreakdown">
+          <!-- Breakdown será gerado dinamicamente -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-user"></i> Sobre Mim</h2>
+        <button class="edit-btn" id="editAboutBtn">
+          <i class="fas fa-pencil-alt"></i> Editar
+        </button>
+      </div>
+      <p id="aboutText">Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web.</p>
+      
+      <div class="edit-form" id="aboutEditForm">
+        <textarea id="editAboutInput" placeholder="Fale sobre você">Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web.</textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveAboutBtn">
+            <i class="fas fa-save"></i> Salvar
+          </button>
+          <button class="btn btn-secondary" id="cancelAboutEditBtn">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-book"></i> Meus Materiais</h2>
+      </div>
+      
+      <div class="filter-options">
+        <select class="filter-select" id="filterCategory">
+          <option value="">Todas as Categorias</option>
+          <!-- Categorias serão carregadas dinamicamente -->
+        </select>
+      </div>
+      
+      <div id="userMaterialsContainer">
+        <!-- Materiais enviados pelo usuário serão carregados dinamicamente aqui -->
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-bookmark"></i> Materiais Salvos</h2>
+      </div>
+      
+      <div id="savedMaterialsContainer">
+        <!-- Materiais salvos pelo usuário serão carregados dinamicamente aqui -->
+      </div>
+    </div>
+  </div>
+
+  <script src="accessibility.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Verificar se o usuário está logado
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        alert('Você precisa estar logado para acessar seu perfil.');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Carrega dados do usuário
+      const userName = localStorage.getItem('userName') || userEmail.split('@')[0];
+      const aboutText = localStorage.getItem('aboutText') || 'Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web.';
+      
+      // Atualiza a exibição
+      document.getElementById('userName').textContent = userName;
+      document.getElementById('userEmail').textContent = userEmail;
+      document.getElementById('userEmailDisplay').textContent = userEmail;
+      document.getElementById('editNameInput').value = userName;
+      document.getElementById('aboutText').textContent = aboutText;
+      document.getElementById('editAboutInput').value = aboutText;
+      
+      // Gera iniciais para o avatar
+      updateAvatarInitials(userName);
+
+      // Carrega estatísticas
+      loadUserStats();
+      
+      // Carrega categorias dinamicamente - APENAS DO PERFIL
+      loadCategories();
+      
+      // Carrega materiais do usuário
+      loadUserMaterials();
+      
+      // Carrega materiais salvos do usuário
+      loadSavedMaterials();
+
+      // Elementos do DOM
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const profileEditForm = document.getElementById('profileEditForm');
+      const saveProfileBtn = document.getElementById('saveProfileBtn');
+      const cancelProfileEditBtn = document.getElementById('cancelProfileEditBtn');
+      const editNameInput = document.getElementById('editNameInput');
+      
+      const editAboutBtn = document.getElementById('editAboutBtn');
+      const aboutEditForm = document.getElementById('aboutEditForm');
+      const saveAboutBtn = document.getElementById('saveAboutBtn');
+      const cancelAboutEditBtn = document.getElementById('cancelAboutEditBtn');
+      const editAboutInput = document.getElementById('editAboutInput');
+      const aboutTextElement = document.getElementById('aboutText');
+      
+      // Filtros (apenas categoria agora)
+      const filterCategory = document.getElementById('filterCategory');
+
+      // Editar Perfil
+      editProfileBtn.addEventListener('click', function() {
+        profileEditForm.style.display = 'block';
+        editProfileBtn.style.display = 'none';
+      });
+      
+      saveProfileBtn.addEventListener('click', function() {
+        const newName = editNameInput.value.trim();
+        if (!newName) {
+            alert('O nome não pode ser vazio.');
+            return;
+        }
+        const oldUserName = localStorage.getItem('userName');
+        
+        document.getElementById('userName').textContent = newName;
+        localStorage.setItem('userName', newName);
+        
+        // Atualiza o avatar com as novas iniciais
+        updateAvatarInitials(newName);
+        
+        profileEditForm.style.display = 'none';
+        editProfileBtn.style.display = 'block';
+        
+        // Atualiza materiais com novo nome
+        updateMaterialsAuthor(oldUserName, newName);
+        loadUserMaterials();
+        loadSavedMaterials();
+        loadUserStats();
+      });
+      
+      cancelProfileEditBtn.addEventListener('click', function() {
+        editNameInput.value = localStorage.getItem('userName') || userEmail.split('@')[0];
+        profileEditForm.style.display = 'none';
+        editProfileBtn.style.display = 'block';
+      });
+
+      // Editar Sobre Mim
+      editAboutBtn.addEventListener('click', function() {
+        aboutEditForm.style.display = 'block';
+        aboutTextElement.style.display = 'none';
+        editAboutBtn.style.display = 'none';
+      });
+      
+      saveAboutBtn.addEventListener('click', function() {
+        const newAbout = editAboutInput.value.trim();
+        aboutTextElement.textContent = newAbout;
+        localStorage.setItem('aboutText', newAbout);
+        aboutEditForm.style.display = 'none';
+        aboutTextElement.style.display = 'block';
+        editAboutBtn.style.display = 'flex';
+      });
+      
+      cancelAboutEditBtn.addEventListener('click', function() {
+        editAboutInput.value = localStorage.getItem('aboutText') || 'Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web.';
+        aboutEditForm.style.display = 'none';
+        aboutTextElement.style.display = 'block';
+        editAboutBtn.style.display = 'flex';
+      });
+      
+      // Filtro de categoria
+      filterCategory.addEventListener('change', loadUserMaterials);
+    });
+    
+    function updateAvatarInitials(name) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('userAvatar').textContent = initials;
+    }
+    
+    function updateMaterialsAuthor(oldName, newName) {
+      let allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      allMaterials = allMaterials.map(material => {
+        if (material.author === oldName) {
+          return { ...material, author: newName };
+        }
+        return material;
+      });
+      localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+
+      const userEmail = localStorage.getItem('userEmail');
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      let savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      savedMaterials = savedMaterials.map(material => {
+        if (material.author === oldName) {
+          return { ...material, author: newName };
+        }
+        return material;
+      });
+      localStorage.setItem(savedMaterialsKey, JSON.stringify(savedMaterials));
+    }
+
+    function loadCategories() {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const userName = localStorage.getItem('userName') || 'Usuário Desconhecido';
+      const categorySelect = document.getElementById('filterCategory');
+      
+      // Limpar opções existentes (mantendo "Todas as Categorias")
+      while (categorySelect.children.length > 1) {
+        categorySelect.removeChild(categorySelect.lastChild);
+      }
+      
+      // Coletar categorias apenas dos materiais DO USUÁRIO
+      const categories = new Set();
+      allMaterials.forEach(material => {
+        if (material.author === userName && material.tags && material.tags.length > 0) {
+          material.tags.forEach(tag => categories.add(tag));
+        }
+      });
+      
+      // Adicionar categorias ao select
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        categorySelect.appendChild(option);
+      });
+    }
+
+    function loadUserStats() {
+      const userEmail = localStorage.getItem('userEmail');
+      const userName = localStorage.getItem('userName') || 'Usuário Desconhecido';
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      const savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      
+      // Materiais do usuário
+      const userMaterials = allMaterials.filter(m => m.author === userName);
+      
+      // Estatísticas básicas
+      const totalMaterials = userMaterials.length;
+      const totalDownloads = userMaterials.reduce((sum, mat) => sum + (mat.downloads || 0), 0);
+      const savedCount = savedMaterials.length;
+      
+      // Estatísticas de avaliação
+      const allRatings = JSON.parse(localStorage.getItem('allRatings')) || {};
+      let totalRating = 0;
+      let ratingCount = 0;
+      const ratingDistribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0};
+      
+      // Calcular avaliações dos materiais do usuário
+      userMaterials.forEach(material => {
+        const materialRatings = allRatings[material.id] || [];
+        materialRatings.forEach(rating => {
+          totalRating += rating.rating;
+          ratingCount++;
+          ratingDistribution[rating.rating]++;
+        });
+      });
+      
+      const averageRating = ratingCount > 0 ? (totalRating / ratingCount).toFixed(1) : '0.0';
+      
+      // Atualizar DOM
+      document.getElementById('totalMaterials').textContent = totalMaterials;
+      document.getElementById('totalDownloads').textContent = totalDownloads;
+      document.getElementById('averageRating').textContent = averageRating;
+      document.getElementById('savedCount').textContent = savedCount;
+      
+      // Atualizar seção de avaliações
+      updateRatingSection(averageRating, ratingCount, ratingDistribution);
+    }
+
+    function updateRatingSection(averageRating, ratingCount, distribution) {
+      document.getElementById('userRatingAverage').textContent = averageRating;
+      document.getElementById('userRatingCount').textContent = `${ratingCount} avaliação${ratingCount !== 1 ? 's' : ''}`;
+      
+      // Renderizar estrelas
+      const starsHtml = renderStars(parseFloat(averageRating), false);
+      document.getElementById('userRatingStars').innerHTML = starsHtml;
+      
+      // Atualizar breakdown
+      const breakdownContainer = document.getElementById('ratingBreakdown');
+      let breakdownHtml = '';
+      
+      for (let i = 5; i >= 1; i--) {
+        const count = distribution[i] || 0;
+        const percentage = ratingCount > 0 ? (count / ratingCount) * 100 : 0;
+        
+        breakdownHtml += `
+          <div class="rating-bar">
+            <span class="bar-label">${i}</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: ${percentage}%"></div>
+            </div>
+            <span class="rating-count" style="font-size: var(--fonte-xs); width: 40px; text-align: right;">${count}</span>
+          </div>
+        `;
+      }
+      
+      breakdownContainer.innerHTML = breakdownHtml;
+    }
+
+    function renderStars(rating, interactive = false) {
+      let starsHtml = '';
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      
+      for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+          starsHtml += '<i class="fas fa-star star"></i>';
+        } else if (i === fullStars + 1 && hasHalfStar) {
+          starsHtml += '<i class="fas fa-star-half-alt star"></i>';
+        } else {
+          starsHtml += '<i class="far fa-star star empty"></i>';
+        }
+      }
+      
+      return starsHtml;
+    }
+    
+    function loadUserMaterials() {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const userName = localStorage.getItem('userName') || 'Usuário Desconhecido';
+      let userMaterials = allMaterials.filter(m => m.author === userName);
+      
+      // Aplicar filtro de categoria
+      const categoryFilter = document.getElementById('filterCategory').value;
+      if (categoryFilter) {
+        userMaterials = userMaterials.filter(m => m.tags && m.tags.includes(categoryFilter));
+      }
+      
+      // REMOVIDO: Todos os sistemas de ordenação complexos
+      // Agora os materiais são mostrados na ordem natural (como estão armazenados)
+      
+      const container = document.getElementById('userMaterialsContainer');
+      container.innerHTML = '';
+      
+      if (userMaterials.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-file-upload"></i>
+            <h3>Nenhum material enviado ainda</h3>
+            <p>Compartilhe seu conhecimento com a comunidade!</p>
+            <button class="btn btn-primary mt-3" onclick="window.location.href='material.html'">
+              <i class="fas fa-upload"></i> Fazer Upload
+            </button>
+          </div>
+        `;
+        return;
+      }
+      
+      // Adiciona materiais (ordem natural)
+      userMaterials.forEach(material => {
+        const materialItem = document.createElement('div');
+        materialItem.className = 'material-item';
+        
+        const uploadDate = new Date(material.uploadDate || material.date || new Date());
+        const formattedDate = uploadDate.toLocaleDateString('pt-BR');
+        const formattedTime = uploadDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        
+        // Calcular avaliação
+        const ratings = getMaterialRatings(material.id);
+        const averageRating = calculateAverageRating(ratings);
+        const ratingStars = renderStars(averageRating, false);
+        
+        // Renderizar tags
+        const tagsHtml = material.tags ? material.tags.map(tag => `<span class="tag">${tag}</span>`).join('') : '';
+        
+        materialItem.innerHTML = `
+          <h3>${material.name}</h3>
+          <p>${material.description}</p>
+          ${tagsHtml ? `<div class="material-tags">${tagsHtml}</div>` : ''}
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>${material.downloads || 0} download${material.downloads !== 1 ? 's' : ''}</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>${material.views || 0} visualizaç${(material.views || 0) !== 1 ? 'ões' : 'ão'}</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-comment"></i>
+              <span>${getCommentCount(material.id)} comentário${getCommentCount(material.id) !== 1 ? 's' : ''}</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                ${ratingStars}
+                <span class="rating-value">${averageRating > 0 ? averageRating.toFixed(1) : 'Sem avaliações'}</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>${formattedDate} às ${formattedTime}</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="downloadMaterial('${material.id}')">
+              <i class="fas fa-download"></i> Baixar
+            </button>
+            <button class="btn btn-secondary" onclick="previewMaterial('${material.id}')">
+              <i class="fas fa-eye"></i> Visualizar
+            </button>
+            <button class="btn btn-danger" onclick="deleteMaterial('${material.id}')">
+              <i class="fas fa-trash"></i> Excluir
+            </button>
+          </div>
+        `;
+        container.appendChild(materialItem);
+      });
+    }
+
+    function getMaterialRatings(materialId) {
+      const allRatings = JSON.parse(localStorage.getItem('allRatings')) || {};
+      return allRatings[materialId] || [];
+    }
+
+    function calculateAverageRating(ratings) {
+      if (ratings.length === 0) return 0;
+      const sum = ratings.reduce((total, rating) => total + rating.rating, 0);
+      return sum / ratings.length;
+    }
+
+    function getCommentCount(materialId) {
+      const allComments = JSON.parse(localStorage.getItem('allComments')) || {};
+      const materialComments = allComments[materialId] || [];
+      return materialComments.length;
+    }
+
+    function loadSavedMaterials() {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) {
+        document.getElementById('savedMaterialsContainer').innerHTML = '<p style="color: var(--texto-cinza); text-align: center;">Faça login para ver seus materiais salvos.</p>';
+        return;
+      }
+
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      const savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      
+      // REMOVIDO: Sistema de ordenação para materiais salvos
+      
+      const container = document.getElementById('savedMaterialsContainer');
+      container.innerHTML = '';
+      
+      if (savedMaterials.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-bookmark"></i>
+            <h3>Nenhum material salvo ainda</h3>
+            <p style="font-size: var(--fonte-sm); margin-top: var(--espaco-xs);">Explore a biblioteca e salve materiais interessantes!</p>
+          </div>
+        `;
+        return;
+      }
+      
+      // Adiciona materiais salvos (ordem natural)
+      savedMaterials.forEach(material => {
+        const materialItem = document.createElement('div');
+        materialItem.className = 'material-item';
+        
+        const uploadDate = new Date(material.uploadDate || material.date || new Date());
+        const formattedDate = uploadDate.toLocaleDateString('pt-BR');
+        const formattedTime = uploadDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        
+        // Calcular avaliação
+        const ratings = getMaterialRatings(material.id);
+        const averageRating = calculateAverageRating(ratings);
+        const ratingStars = renderStars(averageRating, false);
+        
+        // Renderizar tags
+        const tagsHtml = material.tags ? material.tags.map(tag => `<span class="tag">${tag}</span>`).join('') : '';
+        
+        materialItem.innerHTML = `
+          <h3>${material.name}</h3>
+          <p>${material.description}</p>
+          ${tagsHtml ? `<div class="material-tags">${tagsHtml}</div>` : ''}
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-user"></i>
+              <span>${material.author}</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>${material.downloads || 0} download${material.downloads !== 1 ? 's' : ''}</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>${material.views || 0} visualizaç${(material.views || 0) !== 1 ? 'ões' : 'ão'}</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                ${ratingStars}
+                <span class="rating-value">${averageRating > 0 ? averageRating.toFixed(1) : 'Sem avaliações'}</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>${formattedDate} às ${formattedTime}</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="accessMaterial('${material.id}')">
+              <i class="fas fa-download"></i> Acessar
+            </button>
+            <button class="btn btn-danger" onclick="removeSavedMaterial('${material.id}')">
+              <i class="fas fa-trash"></i> Remover
+            </button>
+          </div>
+        `;
+        container.appendChild(materialItem);
+      });
+    }
+    
+    function downloadMaterial(materialId) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const material = allMaterials.find(m => m.id === materialId);
+      
+      if (material) {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob(['Conteúdo do arquivo ' + material.name], { type: 'application/octet-stream' }));
+        link.download = material.name;
+        link.click();
+        
+        material.downloads = (material.downloads || 0) + 1;
+        localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+        
+        loadUserMaterials();
+        loadUserStats();
+      }
+    }
+    
+    function previewMaterial(materialId) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const material = allMaterials.find(m => m.id === materialId);
+      
+      if (material) {
+        material.views = (material.views || 0) + 1;
+        localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+        
+        localStorage.setItem('currentMaterial', JSON.stringify(material));
+        window.location.href = 'material.html?view=' + material.id;
+      }
+    }
+    
+    function deleteMaterial(materialId) {
+      if (confirm('Tem certeza que deseja excluir este material?')) {
+        let allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+        allMaterials = allMaterials.filter(m => m.id !== materialId);
+        localStorage.setItem('allMaterials', JSON.stringify(allMaterials));
+        
+        let recentMaterials = JSON.parse(localStorage.getItem('recentMaterials')) || [];
+        recentMaterials = recentMaterials.filter(m => m.id !== materialId);
+        localStorage.setItem('recentMaterials', JSON.stringify(recentMaterials));
+
+        // Remover de todas as listas de materiais salvos
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key.startsWith('savedMaterials_')) {
+                let saved = JSON.parse(localStorage.getItem(key));
+                saved = saved.filter(m => m.id !== materialId);
+                localStorage.setItem(key, JSON.stringify(saved));
+            }
+        }
+        
+        loadUserMaterials();
+        loadUserStats();
+        loadCategories(); // Recarregar categorias pois podem ter mudado
+      }
+    }
+    
+    function accessMaterial(materialId) {
+      const allMaterials = JSON.parse(localStorage.getItem('allMaterials')) || [];
+      const material = allMaterials.find(m => m.id === materialId);
+      
+      if (material) {
+        // Adicionar aos materiais recentes
+        let recentMaterials = JSON.parse(localStorage.getItem('recentMaterials')) || [];
+        recentMaterials = recentMaterials.filter(m => m.id !== materialId);
+        recentMaterials.unshift(material);
+        if (recentMaterials.length > 3) {
+          recentMaterials = recentMaterials.slice(0, 3);
+        }
+        localStorage.setItem('recentMaterials', JSON.stringify(recentMaterials));
+
+        localStorage.setItem('currentMaterial', JSON.stringify(material));
+        window.location.href = 'material.html?view=' + material.id;
+      }
+    }
+    
+    function removeSavedMaterial(materialId) {
+      const userEmail = localStorage.getItem('userEmail');
+      if (!userEmail) return;
+      
+      const savedMaterialsKey = `savedMaterials_${userEmail}`;
+      let savedMaterials = JSON.parse(localStorage.getItem(savedMaterialsKey)) || [];
+      savedMaterials = savedMaterials.filter(m => m.id !== materialId);
+      localStorage.setItem(savedMaterialsKey, JSON.stringify(savedMaterials));
+      
+      loadSavedMaterials();
+      loadUserStats();
+    }
+  </script>
+</body>
+</html>
